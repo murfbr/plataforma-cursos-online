@@ -54,6 +54,10 @@ const Learn = () => {
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [quizSubmitted, setQuizSubmitted] = useState(false)
 
+  const allLessons = course?.modules.flatMap((m) => m.lessons) || []
+  const currentLessonId = lessonId || allLessons[0]?.id
+  const currentLesson = allLessons.find((l) => l.id === currentLessonId) || allLessons[0]
+
   // Auto-redirect if not enrolled
   useEffect(() => {
     if (course && !enrolledCourses.includes(course.id)) {
@@ -61,11 +65,13 @@ const Learn = () => {
     }
   }, [course, enrolledCourses, navigate])
 
-  if (!course || !enrolledCourses.includes(course.id)) return <NotFound />
+  // Reset quiz state when changing lessons
+  useEffect(() => {
+    setSelectedOption(null)
+    setQuizSubmitted(false)
+  }, [currentLesson?.id])
 
-  const allLessons = course.modules.flatMap((m) => m.lessons)
-  const currentLessonId = lessonId || allLessons[0]?.id
-  const currentLesson = allLessons.find((l) => l.id === currentLessonId) || allLessons[0]
+  if (!course || !enrolledCourses.includes(course.id) || !currentLesson) return <NotFound />
 
   const currentLessonIndex = allLessons.findIndex((l) => l.id === currentLesson.id)
   const nextLesson = allLessons[currentLessonIndex + 1]
@@ -101,12 +107,6 @@ const Learn = () => {
       })
     }
   }
-
-  // Reset quiz state when changing lessons
-  useEffect(() => {
-    setSelectedOption(null)
-    setQuizSubmitted(false)
-  }, [currentLesson.id])
 
   return (
     <SidebarProvider defaultOpen={true}>
