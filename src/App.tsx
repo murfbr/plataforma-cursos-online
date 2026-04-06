@@ -12,6 +12,7 @@ import MyCourses from '@/pages/MyCourses'
 import Learn from '@/pages/Learn'
 import CreatorDashboard from '@/pages/creator/Dashboard'
 import CreatorCourses from '@/pages/creator/Courses'
+import CreatorSales from '@/pages/creator/Sales'
 
 const App = () => (
   <AppProvider>
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/my-courses" element={<MyCourses />} />
             <Route path="/creator" element={<CreatorDashboard />} />
             <Route path="/creator/courses" element={<CreatorCourses />} />
+            <Route path="/creator/sales" element={<CreatorSales />} />
           </Route>
 
           {/* Learn route is outside Layout to have full screen capability with Sidebar */}

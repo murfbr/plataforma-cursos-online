@@ -4,6 +4,8 @@ import { CourseCard } from '@/components/CourseCard'
 import { BookOpen, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
 
 const MyCourses = () => {
   const { enrolledCourses, getCourseProgress } = useAppStore()
@@ -30,10 +32,13 @@ const MyCourses = () => {
             <BookOpen className="w-10 h-10 text-muted-foreground" />
           </div>
           <h3 className="text-xl font-semibold mb-2">Nenhum curso encontrado</h3>
-          <p className="text-muted-foreground max-w-md">
+          <p className="text-muted-foreground max-w-md mb-6">
             Você ainda não está matriculado em nenhum curso. Explore o marketplace e comece a
             aprender agora mesmo.
           </p>
+          <Button asChild>
+            <Link to="/">Explorar Cursos</Link>
+          </Button>
         </div>
       ) : (
         <Tabs defaultValue="all" className="w-full">

@@ -62,7 +62,10 @@ const CourseDetail = () => {
         <div className="container mx-auto px-4 relative z-10 flex flex-col md:flex-row gap-12">
           <div className="flex-1 md:pr-12 lg:pr-32 animate-fade-in-up">
             <div className="flex items-center gap-2 text-sm font-medium text-primary mb-4">
-              <span className="text-primary/80">Home</span> <ChevronRight className="w-3 h-3" />
+              <Link to="/" className="text-primary/80 hover:text-primary transition-colors">
+                Home
+              </Link>{' '}
+              <ChevronRight className="w-3 h-3" />
               <span className="text-primary/80">{course.category}</span>{' '}
               <ChevronRight className="w-3 h-3" />
               <span>Detalhes do Curso</span>

@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useAppStore } from '@/stores/useAppStore'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { cn } from '@/lib/utils'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -71,18 +72,36 @@ export default function Layout() {
             ) : (
               <>
                 {!isCreatorArea && (
-                  <Link to="/my-courses" className="hidden sm:block">
-                    <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                      Meus Cursos
-                    </Button>
-                  </Link>
+                  <>
+                    <Link to="/" className="hidden sm:block">
+                      <Button
+                        variant="ghost"
+                        className="text-muted-foreground hover:text-foreground"
+                      >
+                        Início
+                      </Button>
+                    </Link>
+                    <Link to="/my-courses" className="hidden sm:block">
+                      <Button
+                        variant="ghost"
+                        className="text-muted-foreground hover:text-foreground"
+                      >
+                        Meus Cursos
+                      </Button>
+                    </Link>
+                  </>
                 )}
                 {isCreatorArea && (
-                  <Link to="/creator/courses" className="hidden sm:block">
-                    <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
-                      Meus Produtos
-                    </Button>
-                  </Link>
+                  <>
+                    <Link to="/creator" className="hidden sm:block">
+                      <Button
+                        variant="ghost"
+                        className="text-muted-foreground hover:text-foreground"
+                      >
+                        Painel do Criador
+                      </Button>
+                    </Link>
+                  </>
                 )}
 
                 <Button
@@ -174,6 +193,46 @@ export default function Layout() {
           </nav>
         </div>
       </header>
+
+      {isCreatorArea && (
+        <div className="border-b border-border/50 bg-card/80 backdrop-blur-sm sticky top-16 z-40">
+          <div className="container mx-auto px-4 flex h-12 items-center gap-6 text-sm overflow-x-auto">
+            <Link
+              to="/creator"
+              className={cn(
+                'font-medium transition-colors flex items-center h-full border-b-2 whitespace-nowrap',
+                location.pathname === '/creator'
+                  ? 'text-primary border-primary'
+                  : 'text-muted-foreground border-transparent hover:text-foreground hover:border-border',
+              )}
+            >
+              Visão Geral
+            </Link>
+            <Link
+              to="/creator/courses"
+              className={cn(
+                'font-medium transition-colors flex items-center h-full border-b-2 whitespace-nowrap',
+                location.pathname === '/creator/courses'
+                  ? 'text-primary border-primary'
+                  : 'text-muted-foreground border-transparent hover:text-foreground hover:border-border',
+              )}
+            >
+              Meus Infoprodutos
+            </Link>
+            <Link
+              to="/creator/sales"
+              className={cn(
+                'font-medium transition-colors flex items-center h-full border-b-2 whitespace-nowrap',
+                location.pathname === '/creator/sales'
+                  ? 'text-primary border-primary'
+                  : 'text-muted-foreground border-transparent hover:text-foreground hover:border-border',
+              )}
+            >
+              Vendas
+            </Link>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1 flex flex-col w-full">
         <Outlet />

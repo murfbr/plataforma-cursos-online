@@ -47,18 +47,24 @@ const Index = () => {
           >
             <Button
               size="lg"
+              asChild
               className="h-14 px-8 text-base rounded-full shadow-xl hover:shadow-primary/25 transition-all hover:-translate-y-1"
             >
-              Começar a Aprender
-              <ArrowRight className="ml-2 w-5 h-5" />
+              <a href="#featured-courses">
+                Começar a Aprender
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </a>
             </Button>
             <Button
               size="lg"
               variant="outline"
+              asChild
               className="h-14 px-8 text-base rounded-full bg-background/50 backdrop-blur-sm hover:bg-muted transition-all"
             >
-              <PlayCircle className="mr-2 w-5 h-5 text-muted-foreground" />
-              Ver como funciona
+              <a href="#categories">
+                <PlayCircle className="mr-2 w-5 h-5 text-muted-foreground" />
+                Ver como funciona
+              </a>
             </Button>
           </div>
 
@@ -97,7 +103,7 @@ const Index = () => {
       </section>
 
       {/* Categories Section */}
-      <section className="py-16 bg-muted/30">
+      <section id="categories" className="py-16 bg-muted/30 scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-10">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
@@ -126,7 +132,7 @@ const Index = () => {
       </section>
 
       {/* Featured Courses */}
-      <section className="py-20">
+      <section id="featured-courses" className="py-20 scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-2xl">
@@ -175,10 +181,11 @@ const Index = () => {
           <Button
             size="lg"
             variant="secondary"
+            asChild
             className="h-14 px-10 text-base font-semibold rounded-full shadow-2xl hover:scale-105 transition-transform"
           >
-            Criar Minha Conta Grátis
-          </Button>
+            <Link to="/">Criar Minha Conta Grátis</Link>
+          </Button>{' '}
         </div>
       </section>
     </div>
