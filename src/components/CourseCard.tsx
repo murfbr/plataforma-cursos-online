@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Star, User, Clock, BookOpen } from 'lucide-react'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Course } from '@/lib/mock-data'
 import { Progress } from '@/components/ui/progress'
+import { formatCurrency, cn } from '@/lib/utils'
+import { buttonVariants } from '@/components/ui/button'
+import { useAppStore } from '@/stores/useAppStore'
 
 interface CourseCardProps {
   course: Course
@@ -12,8 +15,19 @@ interface CourseCardProps {
 }
 
 export function CourseCard({ course, progress, isEnrolled }: CourseCardProps) {
+  const navigate = useNavigate()
+  const { enroll } = useAppStore()
   const totalLessons =
     course?.modules?.reduce((acc, mod) => acc + (mod?.lessons?.length || 0), 0) || 0
+
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (course?.id) {
+      enroll(course.id)
+    }
+    navigate('/payment/success')
+  }
 
   return (
     <Link
@@ -72,13 +86,19 @@ export function CourseCard({ course, progress, isEnrolled }: CourseCardProps) {
           )}
         </CardContent>
         {!isEnrolled && (
-          <CardFooter className="p-5 pt-0 border-t border-border/50 flex items-center justify-between mt-auto">
+          <CardFooter className="p-5 pt-0 border-t border-border/50 flex items-center justify-between mt-auto relative z-10">
             <span className="text-xl font-bold text-foreground">
-              R$ {course?.price != null ? course.price.toFixed(2).replace('.', ',') : '0,00'}
+              {formatCurrency(course?.price || 0)}
             </span>
-            <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1.5 rounded-md transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              Ver detalhes
-            </span>
+            <div
+              onClick={handleBuyNow}
+              className={cn(
+                buttonVariants({ size: 'sm' }),
+                'cursor-pointer font-medium shadow-sm transition-transform hover:-translate-y-0.5',
+              )}
+            >
+              Comprar Agora
+            </div>
           </CardFooter>
         )}
       </Card>

@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { formatCurrency } from '@/lib/utils'
 import { Card, CardContent } from '@/components/ui/card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
@@ -37,13 +38,9 @@ const CourseDetail = () => {
   const totalLessons = course.modules.reduce((acc, mod) => acc + mod.lessons.length, 0)
 
   const handlePurchase = () => {
-    // Simulate checkout
+    // Simulate checkout redirection to Stripe
     enroll(course.id)
-    toast({
-      title: 'Compra aprovada!',
-      description: 'Você já pode começar a estudar.',
-    })
-    navigate(`/learn/${course.slug}`)
+    navigate('/payment/success')
   }
 
   return (
@@ -241,7 +238,7 @@ const CourseDetail = () => {
 
               <CardContent className="p-6">
                 <div className="text-3xl font-bold text-foreground mb-6">
-                  R$ {course.price.toFixed(2).replace('.', ',')}
+                  {formatCurrency(course.price)}
                 </div>
 
                 {isEnrolled ? (
@@ -250,7 +247,7 @@ const CourseDetail = () => {
                     size="lg"
                     onClick={() => navigate(`/learn/${course.slug}`)}
                   >
-                    Continuar Curso <ArrowRight className="w-5 h-5 ml-2" />
+                    Continuar Curso <ChevronRight className="w-5 h-5 ml-2" />
                   </Button>
                 ) : (
                   <div className="space-y-3">
