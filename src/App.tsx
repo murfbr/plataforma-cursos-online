@@ -13,6 +13,10 @@ import Learn from '@/pages/Learn'
 import CreatorDashboard from '@/pages/creator/Dashboard'
 import CreatorCourses from '@/pages/creator/Courses'
 import CreatorSales from '@/pages/creator/Sales'
+import About from '@/pages/About'
+import Contact from '@/pages/Contact'
+import Privacy from '@/pages/Privacy'
+import Terms from '@/pages/Terms'
 
 const App = () => (
   <AppProvider>
@@ -28,6 +32,10 @@ const App = () => (
             <Route path="/creator" element={<CreatorDashboard />} />
             <Route path="/creator/courses" element={<CreatorCourses />} />
             <Route path="/creator/sales" element={<CreatorSales />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
           </Route>
 
           {/* Learn route is outside Layout to have full screen capability with Sidebar */}

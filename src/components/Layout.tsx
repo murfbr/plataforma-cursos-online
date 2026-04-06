@@ -262,13 +262,13 @@ export default function Layout() {
                 </Link>
               </li>
               <li>
-                <Link to="/" className="hover:text-primary transition-colors">
-                  Para Criadores
+                <Link to="/about" className="hover:text-primary transition-colors">
+                  Sobre Nós
                 </Link>
               </li>
               <li>
-                <Link to="/" className="hover:text-primary transition-colors">
-                  Preços
+                <Link to="/contact" className="hover:text-primary transition-colors">
+                  Contato
                 </Link>
               </li>
             </ul>
@@ -282,12 +282,12 @@ export default function Layout() {
                 </Link>
               </li>
               <li>
-                <Link to="/" className="hover:text-primary transition-colors">
+                <Link to="/terms" className="hover:text-primary transition-colors">
                   Termos de Uso
                 </Link>
               </li>
               <li>
-                <Link to="/" className="hover:text-primary transition-colors">
+                <Link to="/privacy" className="hover:text-primary transition-colors">
                   Privacidade
                 </Link>
               </li>
