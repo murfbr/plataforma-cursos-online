@@ -115,16 +115,16 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {CATEGORIES.map((category, idx) => (
+            {(CATEGORIES || []).map((category, idx) => (
               <div
-                key={category.id}
+                key={category?.id || idx}
                 className="bg-card hover:bg-primary/5 border border-border/50 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-300 hover:shadow-md hover:-translate-y-1 group animate-fade-in-up"
                 style={{ animationDelay: `${idx * 100}ms` }}
               >
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                  {category.icon}
+                  {category?.icon}
                 </div>
-                <h3 className="font-medium text-foreground">{category.name}</h3>
+                <h3 className="font-medium text-foreground">{category?.name}</h3>
               </div>
             ))}
           </div>
@@ -151,9 +151,9 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {MOCK_COURSES.map((course, idx) => (
+            {(MOCK_COURSES || []).map((course, idx) => (
               <div
-                key={course.id}
+                key={course?.id || idx}
                 className="animate-fade-in-up"
                 style={{ animationDelay: `${idx * 150}ms` }}
               >

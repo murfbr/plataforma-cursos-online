@@ -4,22 +4,29 @@ import { Link } from 'react-router-dom'
 import { X } from 'lucide-react'
 
 export function CookieBanner() {
-  const [show, setShow] = useState(false)
-
-  useEffect(() => {
-    const consent = localStorage.getItem('cookie-consent')
-    if (!consent) {
-      setShow(true)
+  const [show, setShow] = useState(() => {
+    try {
+      return !localStorage.getItem('cookie-consent')
+    } catch {
+      return true
     }
-  }, [])
+  })
 
   const handleAccept = () => {
-    localStorage.setItem('cookie-consent', 'accepted')
+    try {
+      localStorage.setItem('cookie-consent', 'accepted')
+    } catch {
+      // Ignore security errors
+    }
     setShow(false)
   }
 
   const handleReject = () => {
-    localStorage.setItem('cookie-consent', 'rejected')
+    try {
+      localStorage.setItem('cookie-consent', 'rejected')
+    } catch {
+      // Ignore security errors
+    }
     setShow(false)
   }
 

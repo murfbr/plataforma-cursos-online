@@ -12,39 +12,42 @@ interface CourseCardProps {
 }
 
 export function CourseCard({ course, progress, isEnrolled }: CourseCardProps) {
-  const totalLessons = course.modules.reduce((acc, mod) => acc + mod.lessons.length, 0)
+  const totalLessons =
+    course?.modules?.reduce((acc, mod) => acc + (mod?.lessons?.length || 0), 0) || 0
 
   return (
     <Link
-      to={isEnrolled ? `/learn/${course.slug}` : `/course/${course.slug}`}
+      to={isEnrolled ? `/learn/${course?.slug || ''}` : `/course/${course?.slug || ''}`}
       className="group block h-full"
     >
       <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-elevation hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-border/50">
         <div className="relative aspect-video overflow-hidden">
           <img
-            src={course.thumbnail}
-            alt={course.title}
+            src={course?.thumbnail}
+            alt={course?.title || 'Curso'}
             className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
           />
           <Badge className="absolute top-3 left-3 bg-background/80 text-foreground backdrop-blur-md hover:bg-background/90 border-none shadow-sm">
-            {course.category}
+            {course?.category}
           </Badge>
         </div>
         <CardContent className="p-5">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center text-sm text-muted-foreground gap-1.5">
               <User className="w-4 h-4" />
-              <span className="truncate max-w-[120px]">{course.instructor.name}</span>
+              <span className="truncate max-w-[120px]">
+                {course?.instructor?.name || 'Instrutor'}
+              </span>
             </div>
             {!isEnrolled && (
               <div className="flex items-center text-sm font-medium text-amber-500 gap-1">
                 <Star className="w-4 h-4 fill-current" />
-                {course.rating}
+                {course?.rating || 0}
               </div>
             )}
           </div>
           <h3 className="font-semibold text-lg leading-tight mb-2 group-hover:text-primary transition-colors line-clamp-2">
-            {course.title}
+            {course?.title || 'Curso'}
           </h3>
 
           {isEnrolled && progress !== undefined ? (
@@ -71,7 +74,7 @@ export function CourseCard({ course, progress, isEnrolled }: CourseCardProps) {
         {!isEnrolled && (
           <CardFooter className="p-5 pt-0 border-t border-border/50 flex items-center justify-between mt-auto">
             <span className="text-xl font-bold text-foreground">
-              R$ {course.price.toFixed(2).replace('.', ',')}
+              R$ {course?.price != null ? course.price.toFixed(2).replace('.', ',') : '0,00'}
             </span>
             <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1.5 rounded-md transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               Ver detalhes
