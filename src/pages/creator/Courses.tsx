@@ -17,7 +17,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Navigate } from 'react-router-dom'
+import { Navigate, Link } from 'react-router-dom'
 import { MOCK_COURSES } from '@/lib/mock-data'
 
 const CreatorCourses = () => {
@@ -32,9 +32,11 @@ const CreatorCourses = () => {
           <h1 className="text-3xl font-bold tracking-tight">Meus Produtos</h1>
           <p className="text-muted-foreground">Gerencie seus cursos e infoprodutos.</p>
         </div>
-        <Button className="shadow-md rounded-full px-6">
-          <PlusCircle className="mr-2 w-4 h-4" />
-          Novo Produto
+        <Button className="shadow-md rounded-full px-6" asChild>
+          <Link to="/creator/courses/new">
+            <PlusCircle className="mr-2 w-4 h-4" />
+            Novo Produto
+          </Link>
         </Button>
       </div>
 
@@ -86,8 +88,10 @@ const CreatorCourses = () => {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem className="cursor-pointer">
-                          <PenSquare className="mr-2 h-4 w-4" /> Editar Conteúdo
+                        <DropdownMenuItem asChild className="cursor-pointer">
+                          <Link to={`/creator/courses/${course.id}`}>
+                            <PenSquare className="mr-2 h-4 w-4" /> Editar Conteúdo
+                          </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem className="cursor-pointer text-destructive">
                           Despublicar

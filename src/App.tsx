@@ -13,6 +13,7 @@ import Learn from '@/pages/Learn'
 import CreatorDashboard from '@/pages/creator/Dashboard'
 import CreatorCourses from '@/pages/creator/Courses'
 import CreatorSales from '@/pages/creator/Sales'
+import CourseEditor from '@/pages/creator/CourseEditor'
 import About from '@/pages/About'
 import Contact from '@/pages/Contact'
 import Privacy from '@/pages/Privacy'
@@ -31,6 +32,8 @@ const App = () => (
             <Route path="/my-courses" element={<MyCourses />} />
             <Route path="/creator" element={<CreatorDashboard />} />
             <Route path="/creator/courses" element={<CreatorCourses />} />
+            <Route path="/creator/courses/new" element={<CourseEditor />} />
+            <Route path="/creator/courses/:id" element={<CourseEditor />} />
             <Route path="/creator/sales" element={<CreatorSales />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />

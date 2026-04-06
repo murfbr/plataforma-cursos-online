@@ -22,6 +22,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { CookieBanner } from '@/components/CookieBanner'
 
 export default function Layout() {
   const { role, setRole } = useAppStore()
@@ -310,6 +311,7 @@ export default function Layout() {
           </div>
         </div>
       </footer>
+      <CookieBanner />
     </div>
   )
 }

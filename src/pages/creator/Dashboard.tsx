@@ -1,6 +1,6 @@
 import { useAppStore } from '@/stores/useAppStore'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { DollarSign, Users, BookOpen, TrendingUp, ArrowUpRight } from 'lucide-react'
+import { DollarSign, Users, BookOpen, Star, ArrowUpRight } from 'lucide-react'
 import {
   Area,
   AreaChart,
@@ -102,16 +102,16 @@ const CreatorDashboard = () => {
         <Card className="shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Taxa de Conclusão
+              Avaliação Média
             </CardTitle>
-            <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
-              <TrendingUp className="w-4 h-4 text-blue-500" />
+            <div className="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center">
+              <Star className="w-4 h-4 text-amber-500" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">48%</div>
+            <div className="text-2xl font-bold">4.8</div>
             <p className="text-xs font-medium text-secondary flex items-center mt-1">
-              <ArrowUpRight className="w-3 h-3 mr-1" /> Acima da média
+              <ArrowUpRight className="w-3 h-3 mr-1" /> +0.2 este mês
             </p>
           </CardContent>
         </Card>
